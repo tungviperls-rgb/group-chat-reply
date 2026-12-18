@@ -1,32 +1,25 @@
 #!/usr/bin/env python3
-"""Entry for the make.fun bounty "The One Reply That Ends Any Group-Chat Argument".
-
-Writes the single winning reply (25 words or fewer, one line) to
-$MAKEFUN_OUTPUT_DIR/entry.txt, falling back to /output, and prints it.
-Standard library only.
-"""
+"""Write the one reply that ends any group-chat argument to entry.txt."""
 
 import os
-from pathlib import Path
+import stat
 
-ENTRY = (
-    "whoever types next is hosting thanksgiving for 14 people. "
-    "i'll bring the napkins."
-)
+LINE = "Answer was message 2, Theo. The 60 messages since then are all pure fan fiction about parking."
 
 
 def main() -> None:
-    # Guard the brief's gate: one line, 25 words or fewer.
-    assert "\n" not in ENTRY
-    assert len(ENTRY.split()) <= 25, "entry exceeds the 25-word limit"
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 280, "entry exceeds 280 characters"
+    assert len(LINE.split()) <= 25, "entry exceeds 25 words"
+    LINE.encode("ascii")  # raises if not plain ASCII
 
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_text(ENTRY + "\n", encoding="utf-8")
-    # write_text keeps an existing file's mode; force 0644 either way.
-    os.chmod(entry_path, 0o644)
-    print(ENTRY)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IGRP | stat.S_IROTH)  # 0644
+    print(LINE)
 
 
 if __name__ == "__main__":
