@@ -18,7 +18,7 @@ def main() -> None:
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
-    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IGRP | stat.S_IROTH)  # 0644
+    os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)  # 0644
     print(LINE)
 
 
