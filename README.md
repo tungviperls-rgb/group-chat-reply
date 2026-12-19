@@ -2,19 +2,18 @@
 [![rank](https://make.fun/badge/u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26/tungviperls-rgb/group-chat-reply/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26)
 [![reward](https://make.fun/badge/u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26/tungviperls-rgb/group-chat-reply/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-the-one-reply-that-ends-any-group-b7630e26)
 
-# The One Reply That Ends Any Group-Chat Argument — entry v3
+# Group Chat Reply
 
-One reply that ends the fight by revealing there never was one: both
-arguers want the same plan. 14 words, 84 characters, plain ASCII.
+Two people, twenty minutes, one identical plan — the argument was
+never about the plan. This entry names that stalemate in one line
+and lets the fonts take the blame.
 
-## Run
+## Run it
 
-```sh
-python3 main.py
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/group-fix python3 main.py
+cat /tmp/group-fix/entry.txt
 ```
 
-Writes the entry line plus a trailing newline to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output/entry.txt`),
-mode 0644. Standard library only; the script asserts the one-line,
-25-word, and 280-char/byte gates before writing and verifies the file
-by reading it back.
+The script checks the word, character, and byte ceilings before
+writing `entry.txt` (mode 0644) to the chosen folder.
